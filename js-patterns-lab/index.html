@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа: Паттерны JavaScript</title>
+    
+    <!-- Подключаем CSS файлы -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/patterns.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔄 Паттерны проектирования JavaScript</h1>
+            <h2>Лабораторная работа с интерактивными демонстрациями</h2>
+        </header>
+
+        <div class="pattern-grid">
+            <!-- Singleton Pattern -->
+            <div class="pattern-card" id="singleton-card">
+                <div class="pattern-header">
+                    <span class="pattern-icon">S</span>
+                    <h3>Singleton (Одиночка)</h3>
+                </div>
+                <p class="pattern-description">
+                    Гарантирует существование единственного экземпляра класса. Все обращения к объекту возвращают один и тот же экземпляр.
+                </p>
+                <div class="demo-section">
+                    <p class="demo-title"><strong>Пример: Соединение с базой данных</strong></p>
+                    <button class="action-button" id="testSingletonBtn">
+                        <span class="btn-icon">🔄</span>
+                        <span class="btn-text">Проверить Singleton</span>
+                    </button>
+                    <div class="result-box" id="singletonResult">
+                        Нажмите кнопку, чтобы проверить паттерн...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Factory Pattern -->
+            <div class="pattern-card" id="factory-card">
+                <div class="pattern-header">
+                    <span class="pattern-icon">F</span>
+                    <h3>Factory (Фабрика)</h3>
+                </div>
+                <p class="pattern-description">
+                    Создаёт объекты разных типов через единый интерфейс. Скрывает логику создания объектов от клиента.
+                </p>
+                <div class="demo-section">
+                    <p class="demo-title"><strong>Пример: Создание фигур</strong></p>
+                    <div class="button-group">
+                        <button class="action-button shape-btn" id="createCircleBtn">
+                            <span class="btn-icon">⭕</span>
+                            <span class="btn-text">Круг</span>
+                        </button>
+                        <button class="action-button shape-btn" id="createSquareBtn">
+                            <span class="btn-icon">⬛</span>
+                            <span class="btn-text">Квадрат</span>
+                        </button>
+                        <button class="action-button shape-btn" id="createTriangleBtn">
+                            <span class="btn-icon">🔺</span>
+                            <span class="btn-text">Треугольник</span>
+                        </button>
+                    </div>
+                    <div class="result-box" id="factoryResult">
+                        Создайте фигуру, чтобы увидеть результат...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Observer Pattern -->
+            <div class="pattern-card" id="observer-card">
+                <div class="pattern-header">
+                    <span class="pattern-icon">O</span>
+                    <h3>Observer (Наблюдатель)</h3>
+                </div>
+                <p class="pattern-description">
+                     Определяет зависимость "один-ко-многим" между объектами. При изменении состояния одного объекта (Subject) все зависящие от него объекты (Observers) автоматически уведомляются.
+                </p>
+                <div class="demo-section">
+                    <p class="demo-title"><strong>Пример: Система уведомлений</strong></p>
+                    <div class="input-group">
+                        <input type="number" id="stateInput" placeholder="Введите новое состояние" 
+                               class="demo-input">
+                        <button class="action-button" id="updateStateBtn">
+                            <span class="btn-icon">📢</span>
+                            <span class="btn-text">Обновить</span>
+                        </button>
+                    </div>
+                    <div class="result-box" id="observerResult">
+                        Инициализация системы наблюдателей...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module Pattern -->
+            <div class="pattern-card" id="module-card">
+                <div class="pattern-header">
+                    <span class="pattern-icon">M</span>
+                    <h3>Module (Модуль)</h3>
+                </div>
+                <p class="pattern-description">
+                    Инкапсулирует состояние и предоставляет публичный API. Защищает внутренние данные от прямого доступа.
+                </p>
+                <div class="demo-section">
+                    <p class="demo-title"><strong>Пример: Корзина покупок</strong></p>
+                    <div class="input-group">
+                        <input type="text" id="itemInput" placeholder="Введите товар" 
+                               class="demo-input">
+                        <div class="cart-buttons">
+                            <button class="action-button cart-btn" id="addToCartBtn">
+                                <span class="btn-icon">🛒</span>
+                                <span class="btn-text">Добавить</span>
+                            </button>
+                            <button class="action-button cart-btn clear" id="clearCartBtn">
+                                <span class="btn-icon">🗑️</span>
+                                <span class="btn-text">Очистить</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="result-box" id="moduleResult">
+                        Корзина пуста
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strategy Pattern -->
+            <div class="pattern-card" id="strategy-card">
+                <div class="pattern-header">
+                    <span class="pattern-icon">ST</span>
+                    <h3>Strategy (Стратегия)</h3>
+                </div>
+                <p class="pattern-description">
+                    Позволяет динамически изменять алгоритм. Определяет семейство алгоритмов и делает их взаимозаменяемыми.
+                </p>
+                <div class="demo-section">
+                    <p class="demo-title"><strong>Пример: Сортировка массива</strong></p>
+                    <div class="sort-info">
+                        <p>Массив: <code>[5, 1, 4, 2, 8, 3, 7, 6]</code></p>
+                    </div>
+                    <div class="button-group">
+                        <button class="action-button sort-btn" id="sortAscBtn">
+                            <span class="btn-icon">📈</span>
+                            <span class="btn-text">Возрастание</span>
+                        </button>
+                        <button class="action-button sort-btn" id="sortDescBtn">
+                            <span class="btn-icon">📉</span>
+                            <span class="btn-text">Убывание</span>
+                        </button>
+                        <button class="action-button sort-btn" id="sortRandomBtn">
+                            <span class="btn-icon">🎲</span>
+                            <span class="btn-text">Случайно</span>
+                        </button>
+                    </div>
+                    <div class="result-box" id="strategyResult">
+                        Выберите стратегию сортировки...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <p class="copyright">Лашманов Сергей * ВТМ-24 * 2025</p>
+                <div class="status-info">
+                    <span class="status-indicator status-active"></span>
+                    <span class="status-text">Все паттерны активны и готовы к тестированию</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Подключаем JavaScript файлы -->
+    <script src="js/singleton.js"></script>
+    <script src="js/factory.js"></script>
+    <script src="js/observer.js"></script>
+    <script src="js/module.js"></script>
+    <script src="js/strategy.js"></script>
+    <script src="js/main.js" defer></script>
+</body>
+</html>
